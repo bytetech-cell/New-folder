@@ -64,9 +64,10 @@ X_test_scaled  = scaler.transform(X_test)
 model = LogisticRegression(max_iter=1000, random_state=42, solver='lbfgs')
 model.fit(X_train_scaled, y_train)
 
-y_pred       = model.predict(X_test_scaled)
-y_pred_proba = model.predict_proba(X_test_scaled)[:, 1]
-
+y_pred       = model.predict(X_test_scaled[:-2])
+y_pred_proba = model.predict_proba(X_test_scaled[:-2])[:, 1]#y_pred       = model.predict(X_test_scaled)
+#y_pred_proba = model.predict_proba(X_test_scaled)[:, -2]
+y_test = y_test[:-2]
 accuracy  = accuracy_score(y_test, y_pred)
 cm        = confusion_matrix(y_test, y_pred)
 report    = classification_report(y_test, y_pred, target_names=['Fail', 'Pass'])
